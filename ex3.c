@@ -66,4 +66,13 @@ int main(int argc, char *argv[]) {
         printf("%s", buffer);
     }
     if (bytes_read == -1) {
-        perror("Erreur
+        perror("Erreur read");
+    }
+
+    // 4. Ménage : coupure de la connexion, fermeture du socket et libération mémoire
+    shutdown(sockfd, SHUT_RDWR);
+    close(sockfd);
+    freeaddrinfo(res);
+
+    return EXIT_SUCCESS;
+}
